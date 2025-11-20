@@ -1,0 +1,53 @@
+Business Operations & Content Strategy AI Agent – Deployment Guide
+================================================================
+
+Prerequisites
+-------------
+- Python 3.9+
+- pip
+
+Setup
+-----
+1. Clone this repository
+   git clone <repo-url>
+   cd <repo-name>
+
+2. Create a virtual environment (recommended)
+   python -m venv venv
+   source venv/bin/activate   # Windows: venv\Scripts\activate
+
+3. Install dependencies
+   pip install -r requirements.txt
+
+4. Set your OpenAI API key
+   export OPENAI_API_KEY="sk-..."
+
+5. Start the server
+   python BusinessOpAI_app.py
+
+The API will be reachable at http://localhost:5000
+
+Testing the `/analyze` endpoint
+-------------------------------
+curl -X POST http://localhost:5000/analyze \
+     -H "Content-Type: application/json" \
+     -d '{
+           "industry":"SaaS",
+           "product":"Project Management Tool",
+           "target_customer":"SMBs",
+           "current_channels":"Direct sales, content marketing",
+           "tech_stack":"React, Node.js, PostgreSQL, AWS"
+         }'
+
+You should receive a JSON object with an `analysis` field containing the LLM output.
+
+Health check
+------------
+GET http://localhost:5000/health
+
+Troubleshooting
+---------------
+- Make sure `OPENAI_API_KEY` is correct and has sufficient quota.
+- Check logs for detailed error messages.
+- Ensure port 5000 is free or change the PORT environment variable.
+
